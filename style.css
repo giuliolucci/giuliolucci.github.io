@@ -11,13 +11,14 @@
   a { color:var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; text-underline-offset:3px; }
 
-  nav.top { position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--rule); }
+  nav.top { position:sticky; top:0; z-index:20; background:var(--accent); border-bottom:1px solid var(--accent-dark); box-shadow:0 1px 6px rgba(0,0,0,.12); }
   nav.top .inner { max-width:960px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; }
-  nav.top .brand { font-family:var(--serif); font-weight:600; font-size:19px; color:var(--text); }
+  nav.top .brand { font-family:var(--serif); font-weight:600; font-size:19px; color:#fff; }
+  nav.top .brand:hover { text-decoration:none; }
   nav.top ul { list-style:none; display:flex; gap:24px; margin:0; padding:0; font-size:14.5px; }
-  nav.top ul a { color:var(--muted); }
-  nav.top ul a:hover, nav.top ul a.active { color:var(--accent); text-decoration:none; }
-  nav.top ul a.active { font-weight:600; }
+  nav.top ul a { color:rgba(255,255,255,.82); padding-bottom:3px; border-bottom:2px solid transparent; }
+  nav.top ul a:hover, nav.top ul a.active { color:#fff; text-decoration:none; }
+  nav.top ul a.active { font-weight:600; border-bottom-color:#fff; }
 
   .banner { position:relative; height:clamp(190px, 22.6vw, 300px); background:#3a2a22 url("img/banner.jpg") center 60% / cover no-repeat; }
   .banner::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 100%); }
@@ -69,7 +70,9 @@
   .filters button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
   .filters button span { opacity:.7; margin-left:4px; font-family:var(--mono); font-size:11.5px; }
   .yearhead { font-family:var(--serif); font-size:22px; color:var(--muted); margin:26px 0 0; font-weight:400; }
-  .pub { display:grid; grid-template-columns:220px 1fr; gap:24px; padding:18px 0; border-bottom:1px solid var(--rule); }
+  .pub { display:grid; grid-template-columns:220px 1fr; gap:24px; align-items:start; padding:18px 0; border-bottom:1px solid var(--rule); }
+  .pub > div { min-width:0; }
+  .pub .title { overflow-wrap:anywhere; }
   .pub.no-img > div { grid-column:2; }
   .thumb { width:220px; aspect-ratio:4/3; border-radius:5px; border:1px dashed #d8d2ca; background:repeating-linear-gradient(135deg,#faf8f5 0 8px,#f4f1ec 8px 16px); display:grid; place-items:center; color:#a39a90; font-family:var(--mono); font-size:10.5px; text-align:center; }
   .thumb.has-img { aspect-ratio:auto; min-height:120px; background:#fff; border:1px solid var(--rule); padding:5px; cursor:zoom-in; transition:box-shadow .15s; }
@@ -94,7 +97,7 @@
   .drawer.open { display:block; }
   .drawer.abs { border-left:2px solid var(--accent); padding:2px 0 2px 14px; }
   .drawer.bib { position:relative; }
-  .drawer.bib pre { margin:0; background:var(--accent-soft); padding:12px 14px; border-radius:6px; font-family:var(--mono); font-size:11.5px; line-height:1.55; overflow-x:auto; white-space:pre; }
+  .drawer.bib pre { margin:0; background:var(--accent-soft); padding:12px 14px; border-radius:6px; font-family:var(--mono); font-size:11.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; padding-right:70px; }
   .drawer.bib .copy { position:absolute; top:8px; right:8px; font-family:var(--mono); font-size:11px; border:1px solid var(--rule); background:var(--surface); color:var(--muted); border-radius:4px; padding:1px 8px; cursor:pointer; }
 
   /* CV */
@@ -121,6 +124,7 @@
   .pagehead { padding:40px 0 6px; }
   .pagehead h1 { font-size:40px; margin:0; }
   .pagehead p { color:var(--muted); margin:6px 0 0; }
+  .about strong { font-weight:600; color:var(--text); }
   .about a { color:var(--accent); border-bottom:1px solid color-mix(in srgb,var(--accent) 30%,transparent); }
   .about a:hover { text-decoration:none; border-bottom-color:var(--accent); }
 
@@ -136,7 +140,8 @@
     .portrait { width:110px; height:110px; font-size:36px; }
     h1 { font-size:34px; }
     nav.top .inner { flex-wrap:wrap; gap:6px 0; padding:10px 18px; }
-    nav.top ul { width:100%; justify-content:space-between; gap:8px; font-size:13.5px; }
+    nav.top ul { width:100%; flex-wrap:wrap; justify-content:center; gap:4px 16px; font-size:13.5px; }
+    nav.top .brand { width:100%; text-align:center; }
     .pub { grid-template-columns:1fr; gap:10px; }
     .pub.no-img > div { grid-column:1; }
     .thumb { width:100%; max-width:300px; }
