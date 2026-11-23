@@ -23,7 +23,7 @@ Open the file, click the **pencil icon** (top right), make the change, then clic
 Find the list that starts with `const PUBS = [`. Each paper is one block like this:
 
 ```js
-  { key:"Lucci_2027", type:"article", year:"2027",
+  { key:"Lucci:2027", type:"article", year:"2027",
     authors:["G. Lucci","P. Nardinocchi"],
     title:"Title of the paper",
     venue:"Journal name", details:"volume, article number",
@@ -31,6 +31,7 @@ Find the list that starts with `const PUBS = [`. Each paper is one block like th
 ```
 
 Copy an existing block, paste it in the right position (newest first), and change the fields.
+- `key`: the BibTeX citation key, written as `Surname:Year` (add a, b… if the same first author has two papers in one year)
 - `type`: `"article"`, `"chapter"`, `"proceedings"`, `"thesis"` or `"submitted"` (under review)
 - `pdf`: link to a PDF (leave `""` if none); `oa:true` marks open-access papers
 - `abstract`: paste the abstract between the quotes
