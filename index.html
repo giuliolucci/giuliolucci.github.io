@@ -9,171 +9,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-<style>
-  :root {
-    --bg:#fcfbf9; --surface:#ffffff; --text:#1e1f22; --muted:#5f636a; --rule:#e8e3dd;
-    --accent:#822433; --accent-dark:#5f1a26; --accent-soft:#f6ecee;
-    --serif:"Newsreader", Georgia, serif;
-    --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-padding-top:64px; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:16px; line-height:1.6; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; text-underline-offset:3px; }
-
-  nav.top { position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--rule); }
-  nav.top .inner { max-width:960px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; }
-  nav.top .brand { font-family:var(--serif); font-weight:600; font-size:19px; color:var(--text); }
-  nav.top ul { list-style:none; display:flex; gap:24px; margin:0; padding:0; font-size:14.5px; }
-  nav.top ul a { color:var(--muted); }
-  nav.top ul a:hover { color:var(--accent); text-decoration:none; }
-
-  .banner { position:relative; height:210px; background:linear-gradient(160deg,var(--accent) 0%,var(--accent-dark) 100%); overflow:hidden; }
-  .banner svg { position:absolute; inset:0; width:100%; height:100%; }
-  .banner .credit { position:absolute; right:10px; bottom:6px; font-size:10.5px; color:rgba(255,255,255,.55); font-family:var(--mono); }
-
-  main { max-width:960px; margin:0 auto; padding:0 28px 80px; }
-
-  header.hero { display:grid; grid-template-columns:170px 1fr; gap:36px; align-items:start; margin-top:-70px; position:relative; padding-bottom:40px; border-bottom:1px solid var(--rule); }
-  header.hero > div:last-child { padding-top:86px; }
-  .portrait { width:170px; height:170px; border-radius:50%; background:var(--surface); color:var(--accent); display:grid; place-items:center; font-family:var(--serif); font-size:54px; font-weight:500; border:5px solid var(--bg); box-shadow:0 0 0 1px var(--rule); }
-  h1 { font-family:var(--serif); font-weight:500; font-size:44px; line-height:1.05; margin:0 0 8px; letter-spacing:-.01em; }
-  .role { color:var(--muted); margin:0 0 14px; font-size:15.5px; }
-  .profiles { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
-  .profiles a { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:500; padding:5px 14px 5px 8px; border-radius:999px; border:1px solid var(--rule); background:var(--surface); color:var(--text); }
-  .profiles a .ai { font-size:24px; line-height:1; }
-  .profiles a:hover { border-color:var(--accent); text-decoration:none; }
-  .profiles .ai-google-scholar { color:#4285f4; }
-  .profiles .ai-orcid { color:#a6ce39; }
-  .profiles .ai-researchgate-square { color:#00ccbb; }
-  .profiles .ai-scopus { color:#e9711c; }
-  .direct { display:flex; flex-wrap:wrap; gap:18px; font-size:14px; }
-  .direct a { display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-weight:500; }
-  .direct svg { width:16px; height:16px; }
-
-  section { padding:46px 0 4px; }
-  h2 { font-family:var(--serif); font-weight:500; font-size:28px; margin:0 0 18px; display:flex; align-items:baseline; gap:14px; }
-  h2::after { content:""; flex:1; height:1px; background:var(--rule); transform:translateY(-7px); }
-  h3.sub { font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:26px 0 8px; }
-  p { margin:0 0 14px; }
-  .interests { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  .interests span { font-size:13px; padding:4px 11px; border-radius:6px; background:var(--accent-soft); color:var(--accent); }
-
-  /* news */
-  .news { display:grid; grid-template-columns:100px 1fr; margin:0; }
-  .news dt, .news dd { padding:9px 0; border-bottom:1px solid var(--rule); margin:0; }
-  .news dt { font-family:var(--mono); font-size:12.5px; color:var(--accent); padding-top:11px; }
-  .news dd { font-size:15px; }
-
-  /* publications */
-  .filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
-  .filters button { font-family:var(--sans); font-size:13px; padding:5px 12px; border-radius:999px; border:1px solid var(--rule); background:var(--surface); color:var(--muted); cursor:pointer; }
-  .filters button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .filters button span { opacity:.7; margin-left:4px; font-family:var(--mono); font-size:11.5px; }
-  .yearhead { font-family:var(--serif); font-size:22px; color:var(--muted); margin:26px 0 0; font-weight:400; }
-  .pub { display:grid; grid-template-columns:150px 1fr; gap:22px; padding:18px 0; border-bottom:1px solid var(--rule); }
-  .thumb { width:150px; aspect-ratio:4/3; border-radius:5px; border:1px dashed #d8d2ca; background:repeating-linear-gradient(135deg,#faf8f5 0 8px,#f4f1ec 8px 16px); display:grid; place-items:center; color:#a39a90; font-family:var(--mono); font-size:10.5px; text-align:center; }
-  .kind { display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding:1px 7px; border-radius:4px; background:var(--accent-soft); color:var(--accent); margin-bottom:5px; }
-  .pub .title { font-family:var(--serif); font-weight:600; font-size:18.5px; line-height:1.3; display:block; color:var(--text); margin-bottom:3px; }
-  .pub a.title:hover { color:var(--accent); text-decoration:none; }
-  .pub .authors { font-size:14px; color:var(--muted); }
-  .pub .authors b { color:var(--text); font-weight:600; border-bottom:1.5px solid var(--accent); }
-  .pub .venue { font-size:14px; color:var(--muted); }
-  .pub .venue i { font-family:var(--serif); font-size:15px; }
-  .btns { margin-top:9px; display:flex; gap:6px; flex-wrap:wrap; }
-  .btns a, .btns button { font-family:var(--mono); font-size:11.5px; padding:2px 9px; border-radius:4px; border:1px solid var(--accent); color:var(--accent); background:transparent; cursor:pointer; line-height:1.6; }
-  .btns a:hover, .btns button:hover, .btns button[aria-expanded="true"] { background:var(--accent); color:#fff; text-decoration:none; }
-  .btns a.oa { border-color:#2f6b45; color:#2f6b45; }
-  .btns a.oa:hover { background:#2f6b45; color:#fff; }
-  .drawer { display:none; margin-top:10px; font-size:14px; }
-  .drawer.open { display:block; }
-  .drawer.abs { border-left:2px solid var(--accent); padding:2px 0 2px 14px; }
-  .drawer.bib { position:relative; }
-  .drawer.bib pre { margin:0; background:var(--accent-soft); padding:12px 14px; border-radius:6px; font-family:var(--mono); font-size:11.5px; line-height:1.55; overflow-x:auto; white-space:pre; }
-  .drawer.bib .copy { position:absolute; top:8px; right:8px; font-family:var(--mono); font-size:11px; border:1px solid var(--rule); background:var(--surface); color:var(--muted); border-radius:4px; padding:1px 8px; cursor:pointer; }
-
-  /* CV */
-  .cv-actions { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
-  .btn { display:inline-block; font-size:14px; font-weight:500; padding:8px 16px; border-radius:6px; background:var(--accent); color:#fff; }
-  .btn.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
-  .btn:hover { text-decoration:none; filter:brightness(1.08); }
-  .cv-row { display:grid; grid-template-columns:130px 1fr; gap:20px; padding:9px 0; border-bottom:1px dashed var(--rule); }
-  .cv-row .when { font-family:var(--mono); font-size:12.5px; color:var(--muted); padding-top:3px; }
-  .cv-row .what b { font-weight:600; }
-  .cv-row .what div { color:var(--muted); font-size:14px; }
-  .cv-cols { display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
-  .cv-cols .cv-row { grid-template-columns:90px 1fr; }
-  .todo { background:#fff6d9; border:1px solid #f0dfa6; color:#7a5b00; font-size:12.5px; padding:6px 10px; border-radius:5px; margin:8px 0 0; }
-
-  .invite { font-family:var(--serif); font-size:19px; line-height:1.5; margin-bottom:20px; }
-  .contact { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  .contact .card { background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:16px 20px; font-size:14.5px; }
-  .contact .card h4 { font-size:11.5px; font-family:var(--mono); color:var(--muted); font-weight:500; letter-spacing:.07em; text-transform:uppercase; margin:0 0 6px; }
-
-  footer { max-width:960px; margin:0 auto; padding:22px 28px 40px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--rule); }
-
-  @media (max-width:760px) {
-    .banner { height:150px; }
-    header.hero { grid-template-columns:1fr; gap:14px; margin-top:-55px; align-items:start; }
-    header.hero > div:last-child { padding-top:0; }
-    .portrait { width:110px; height:110px; font-size:36px; }
-    h1 { font-size:34px; }
-    nav.top ul { display:none; }
-    .pub { grid-template-columns:1fr; gap:10px; }
-    .thumb { width:100%; max-width:300px; }
-    .news, .cv-row, .contact, .cv-cols, .cv-cols .cv-row { grid-template-columns:1fr; gap:2px; }
-    .news dt { border-bottom:none; padding-bottom:0; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-
 <nav class="top">
   <div class="inner">
-    <a class="brand" href="#">Giulio Lucci</a>
+    <a class="brand" href="index.html">Giulio Lucci</a>
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#cv">CV</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#news">News</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<!-- Banner: placeholder drawing. Replace with a photo: <img src="banner.jpg"> (e.g. the cloister of San Pietro in Vincoli) -->
-<div class="banner" aria-hidden="true">
-  <svg id="arcade" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice"></svg>
-  <span class="credit">placeholder · photo goes here</span>
+<div class="banner" role="img" aria-label="Cloister of San Pietro in Vincoli, Faculty of Engineering, Sapienza University of Rome">
 </div>
 
 <main>
   <header class="hero">
-    <div class="portrait" aria-label="Photo placeholder">GL</div>
+    <div class="portrait"><img src="img/portrait.jpg" alt="Giulio Lucci"></div>
     <div>
       <h1>Giulio Lucci</h1>
-      <p class="role">[Position] · Department of Structural and Geotechnical Engineering<br>Sapienza University of Rome</p>
+      <p class="role">Postdoctoral Researcher · Department of Structural and Geotechnical Engineering<br>Sapienza University of Rome</p>
       <div class="profiles">
-        <a href="#" title="Google Scholar profile"><i class="ai ai-google-scholar"></i>Google Scholar</a>
-        <a href="#" title="ORCID profile"><i class="ai ai-orcid"></i>ORCID</a>
-        <a href="#" title="ResearchGate profile"><i class="ai ai-researchgate-square"></i>ResearchGate</a>
-        <a href="#" title="Scopus profile"><i class="ai ai-scopus"></i>Scopus</a>
+        <a href="https://scholar.google.com/citations?user=ywyke_kAAAAJ" target="_blank" rel="noopener" title="Google Scholar profile"><i class="ai ai-google-scholar"></i>Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-3243-0836" target="_blank" rel="noopener" title="ORCID profile"><i class="ai ai-orcid"></i>ORCID</a>
+        <a href="https://www.researchgate.net/profile/Giulio-Lucci-2" target="_blank" rel="noopener" title="ResearchGate profile"><i class="ai ai-researchgate-square"></i>ResearchGate</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=57221752613" target="_blank" rel="noopener" title="Scopus profile"><i class="ai ai-scopus"></i>Scopus</a>
       </div>
       <div class="direct">
         <a class="mail" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-        <a href="#cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV</a>
+        <a href="cv.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV</a>
       </div>
     </div>
   </header>
 
-  <section id="about">
+  <section id="about" class="about">
     <h2>About</h2>
-    <p>[Draft bio — to be revised] I am a researcher in continuum mechanics at the Department of Structural and Geotechnical Engineering of Sapienza University of Rome. My work concerns the mechanics of soft and living materials: anisotropic viscoelasticity of fibre-reinforced solids, the mechanobiology of cells — how they reorient, adhere and respond to mechanical cues — and the growth and remodeling of biological tissues, including brain tumours.</p>
-    <p>I obtained my PhD in Pure and Applied Mathematics from Politecnico di Torino and Università di Torino in 2023, under the supervision of Luigi Preziosi and Chiara Giverso. I combine nonlinear constitutive modelling, stability analysis and finite element simulation.</p>
+    <p>I am a postdoctoral researcher in continuum mechanics at the Department of Structural and Geotechnical Engineering of Sapienza University of Rome, where I work with <a href="https://paolanardinocchi.site.uniroma1.it/">Paola Nardinocchi</a> and <a href="https://jacopociambella.site.uniroma1.it/">Jacopo Ciambella</a>. My research concerns the mechanics of soft and living materials: the anisotropic viscoelasticity of fibre-reinforced solids, the mechanobiology of cells (how they reorient, adhere and respond to mechanical cues), and the growth and remodeling of biological tissues, including brain tumours, reproductive tissues and bone. I address these problems with nonlinear continuum models, variational principles and finite element simulations, often in close dialogue with experiments.</p>
+    <p>I obtained my PhD in Pure and Applied Mathematics from Politecnico di Torino and Università di Torino in 2023, under the supervision of <a href="https://staff.polito.it/luigi.preziosi/">Luigi Preziosi</a> and <a href="https://www.polito.it/en/staff?p=016426">Chiara Giverso</a>. I have also spent research periods abroad, at the University of Galway (Ireland) and at Virginia Tech (USA), where I collaborate with Raffaella De Vita’s STRETCH Lab on the biomechanics of reproductive tissues.</p>
     <div class="interests">
-      <span>Nonlinear viscoelasticity</span><span>Anisotropic soft materials</span><span>Cell mechanobiology</span><span>Growth &amp; remodeling</span><span>Brain tumour mechanics</span><span>Finite element methods</span>
+      <span>Nonlinear viscoelasticity</span><span>Anisotropic soft materials</span><span>Cell mechanobiology</span><span>Growth &amp; remodeling</span><span>Tissue mechanics</span><span>Finite element methods</span>
     </div>
   </section>
 
@@ -181,55 +61,12 @@
     <h2>News</h2>
     <dl class="news">
       <dt>Nov 2026</dt><dd>Our paper with P. Nardinocchi and S. Turzi on flow rules for growth and remodeling has been accepted in the <i>Springer INdAM Series</i>.</dd>
-      <dt>2026</dt><dd>New paper in <i>Journal of the Mechanics and Physics of Solids</i> on active anisotropic plates and cell alignment on curved substrates.</dd>
-      <dt>2026</dt><dd>Our AIMETA 2024 paper on nonlinear viscoelasticity of anisotropic soft materials is out in <i>Lecture Notes in Mechanical Engineering</i>.</dd>
-      <dt>2026</dt><dd>New paper in <i>Applied Mathematical Modelling</i> on the viscoelastic dynamics of cell–matrix adhesions.</dd>
+      <dt>2026</dt><dd>I obtained the Italian National Scientific Qualification as Associate Professor in Solid and Structural Mechanics and in Mathematical Physics.</dd>
+      <dt>2026</dt><dd>New papers out in <i>Journal of the Mechanics and Physics of Solids</i>, <i>Applied Mathematical Modelling</i> and <i>Meccanica</i>, and our AIMETA 2024 paper in <i>Lecture Notes in Mechanical Engineering</i>.</dd>
+      <dt>Jan 2026</dt><dd>I joined the Early Career Editorial Board of <i>Extreme Mechanics Letters</i>.</dd>
+      <dt>Oct 2025</dt><dd>I started my Sapienza BE–FOR–ERC fellowship with the project <i>GAME–BioS</i> on geometry and active mechanics in bio-inspired smart structures.</dd>
+      <dt>2025</dt><dd>Our paper “Cell orientation under stretch: Stability of a linear viscoelastic model” (with C. Giverso and L. Preziosi) received the 18th <b>Bellman Prize</b> of <i>Mathematical Biosciences</i>.</dd>
     </dl>
-  </section>
-
-  <section id="publications">
-    <h2>Publications</h2>
-    <div class="filters" id="filters"></div>
-    <div id="publist"></div>
-  </section>
-
-  <section id="cv">
-    <h2>Curriculum vitae</h2>
-    <div class="cv-actions">
-      <a class="btn" href="cv/Lucci_CV.pdf">Download full CV (PDF)</a>
-      <a class="btn ghost" href="#publications">Publications</a>
-    </div>
-    <p class="todo">Draft: entries taken from the public CV (2023). Recent positions and items to be added or confirmed.</p>
-
-    <h3 class="sub">Positions</h3>
-    <div class="cv-row"><div class="when">[20XX] – now</div><div class="what"><b>[Position]</b><div>Department of Structural and Geotechnical Engineering, Sapienza University of Rome</div></div></div>
-    <div class="cv-row"><div class="when">[20XX – 20XX]</div><div class="what"><b>[INdAM fellow — to confirm]</b><div>Roma Tre University</div></div></div>
-    <div class="cv-row"><div class="when">2022 – 2023</div><div class="what"><b>Research Fellow</b><div>Dept. of Mathematical Sciences “G.L. Lagrange”, Politecnico di Torino — project on the mechanics of growth and migration (PI L. Preziosi)</div></div></div>
-
-    <h3 class="sub">Education</h3>
-    <div class="cv-row"><div class="when">2019 – 2023</div><div class="what"><b>PhD in Pure and Applied Mathematics</b>, with honours<div>Politecnico di Torino &amp; Università di Torino — <i>Mathematical modelling of growth, reorganisation and active response in cells and tissues</i>. Supervisors: L. Preziosi, C. Giverso</div></div></div>
-    <div class="cv-row"><div class="when">2017 – 2019</div><div class="what"><b>MSc in Mathematical Engineering</b>, 110/110 cum laude<div>Politecnico di Torino — thesis: [title]</div></div></div>
-    <div class="cv-row"><div class="when">2014 – 2017</div><div class="what"><b>BSc in Mathematics for Engineering</b>, 110/110<div>Politecnico di Torino, “Percorso Giovani Talenti” excellence track</div></div></div>
-
-    <div class="cv-cols">
-      <div>
-        <h3 class="sub">Fellowships, grants &amp; awards</h3>
-        <div class="cv-row"><div class="when">2023</div><div class="what"><b>GNFM-INdAM Young Researchers Project</b> — PI</div></div>
-        <div class="cv-row"><div class="when">2023</div><div class="what"><b>Erasmus+ Staff Mobility</b> — University of Galway</div></div>
-        <div class="cv-row"><div class="when">2023</div><div class="what"><b>ESMTB travel grant</b> — ENUMATH 2023</div></div>
-        <div class="cv-row"><div class="when">2021</div><div class="what"><b>GNFM travel grant</b> — Ravello Summer School</div></div>
-        <div class="cv-row"><div class="when">2021 – 22</div><div class="what"><b>GNFM-INdAM Young Researchers Project</b> — participant</div></div>
-      </div>
-      <div>
-        <h3 class="sub">Research projects</h3>
-        <div class="cv-row"><div class="when">2022 –</div><div class="what"><b>MOCETIBI</b> — CNRS international project<div>PIs: T. Lorenzi, L. Almeida</div></div></div>
-        <div class="cv-row"><div class="when">2019 – 22</div><div class="what"><b>PRIN 2017 “Mathematics of active materials”</b><div>PI: L. Preziosi</div></div></div>
-        <h3 class="sub">Research visits</h3>
-        <div class="cv-row"><div class="when">2023</div><div class="what"><b>University of Galway</b><div>host: G. Zurlo</div></div></div>
-        <div class="cv-row"><div class="when">2023</div><div class="what"><b>Politecnico di Bari</b><div>hosts: G. Puglisi, G. Florio</div></div></div>
-        <div class="cv-row"><div class="when">2021</div><div class="what"><b>Sapienza University of Rome</b><div>hosts: P. Nardinocchi, J. Ciambella</div></div></div>
-      </div>
-    </div>
   </section>
 
   <section id="contact">
@@ -237,204 +74,12 @@
     <p class="invite">If you are interested in my work or would like to discuss a possible collaboration, feel free to <a class="mail" href="#contact">get in touch</a>!</p>
     <div class="contact">
       <div class="card"><h4>Email</h4><span id="em">enable JavaScript to see the address</span></div>
-      <div class="card"><h4>Address</h4>Department of Structural and Geotechnical Engineering<br>Sapienza University of Rome<br>Via Eudossiana 18, 00184 Rome, Italy<br><span style="color:var(--muted)">Office: [room]</span></div>
+      <div class="card"><h4>Address</h4>Department of Structural and Geotechnical Engineering<br>Sapienza University of Rome<br>Via Eudossiana 18, 00184 Rome, Italy<br><span style="color:var(--muted)">Office 320</span></div>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Giulio Lucci · Accepted manuscripts are posted in accordance with the publishers’ self-archiving policies; please cite the published versions.</footer>
-
-<script>
-/* ------------------------------------------------------------------
-   PUBLICATIONS — to add a paper, copy one { ... } block and edit it.
-   type: "article" | "chapter" | "thesis"
-   pdf:  link to a PDF (accepted manuscript or open-access version)
-------------------------------------------------------------------- */
-const PUBS = [
-  { key:"Lucci_INdAM", type:"chapter", year:"Forthcoming",
-    authors:["G. Lucci","P. Nardinocchi","S. Turzi"],
-    title:"Bridging material and spatial formulations of flow rules for growth and remodeling",
-    venue:"Mathematical Models and Methods for Hierarchical Systems in Mechanics", details:"Springer INdAM Series (accepted)",
-    arxiv:"#", pdf:"" },
-  { key:"Fioretto_2026", type:"article", year:"2026",
-    authors:["G. Fioretto","G. Lucci","C. Giverso","L. Preziosi"],
-    title:"The mechanics of anisotropic active plates with applications to cell alignment on curved substrates",
-    venue:"Journal of the Mechanics and Physics of Solids", details:"216, 106764",
-    doi:"10.1016/j.jmps.2026.106764", arxiv:"https://arxiv.org/abs/2512.19755" },
-  { key:"Ciambella_2026", type:"article", year:"2026",
-    authors:["J. Ciambella","G. Lucci","P. Nardinocchi"],
-    title:"Viscoelastic dynamics of cell-matrix adhesions: Insights from a one-dimensional perspective",
-    venue:"Applied Mathematical Modelling", details:"152, 116525",
-    doi:"10.1016/j.apm.2025.116525" },
-  { key:"Lucci_2026_AIMETA", type:"chapter", year:"2026",
-    authors:["G. Lucci","J. Ciambella","P. Nardinocchi"],
-    title:"Nonlinear Viscoelasticity of Anisotropic Soft Materials with Distributed Fibres: A Numerical Study",
-    venue:"AIMETA 2024 Proceedings", details:"Lecture Notes in Mechanical Engineering, pp. 537–546",
-    doi:"10.1007/978-3-032-17231-0_68", pdf:"pdf/Lucci_2026_AIMETA.pdf" },
-  { key:"Ballatore_2024", type:"article", year:"2024",
-    authors:["F. Ballatore","G. Lucci","C. Giverso"],
-    title:"Modelling and simulation of anisotropic growth in brain tumours through poroelasticity: A study of ventricular compression and therapeutic protocols",
-    venue:"Computational Mechanics", details:"pp. 1137–1169",
-    doi:"10.1007/s00466-024-02471-7" },
-  { key:"Ciambella_2024", type:"article", year:"2024",
-    authors:["J. Ciambella","G. Lucci","P. Nardinocchi"],
-    title:"Anisotropic evolution of viscous strain in soft biological materials",
-    venue:"Mechanics of Materials", details:"192, 104976",
-    doi:"10.1016/j.mechmat.2024.104976", oa:true },
-  { key:"Giverso_2024", type:"chapter", year:"2024",
-    authors:["C. Giverso","G. Lucci","L. Preziosi"],
-    title:"Mechanics-Based Models to Predict the Alignment of Cells on a Cyclically Stretched Substrate",
-    venue:"Problems in Mathematical Biophysics", details:"SEMA SIMAI Springer Series 38, pp. 105–128",
-    doi:"10.1007/978-3-031-60773-8_6", pdf:"https://iris.polito.it/handle/11583/2995751" },
-  { key:"Giverso_2023", type:"article", year:"2023",
-    authors:["C. Giverso","N. Loy","G. Lucci","L. Preziosi"],
-    title:"Cell orientation under stretch: A review of experimental findings and mathematical modelling",
-    venue:"Journal of Theoretical Biology", details:"572, 111564",
-    doi:"10.1016/j.jtbi.2023.111564", oa:true },
-  { key:"Ballatore_2023", type:"chapter", year:"2023",
-    authors:["F. Ballatore","G. Lucci","A. Borio","C. Giverso"],
-    title:"An Imaging-Informed Mechanical Framework to Provide a Quantitative Description of Brain Tumour Growth and the Subsequent Deformation of White Matter Tracts",
-    venue:"Mathematical Models and Computer Simulations for Biomedical Applications", details:"SEMA SIMAI Springer Series 33, pp. 131–169",
-    doi:"10.1007/978-3-031-35715-2_5" },
-  { key:"Lucci_PhD", type:"thesis", year:"2023",
-    authors:["G. Lucci"],
-    title:"Mathematical modelling of growth, reorganisation and active response in cells and tissues",
-    venue:"PhD thesis", details:"Politecnico di Torino – Università di Torino",
-    pdf:"https://iris.unito.it/retrieve/c66d0901-b57b-4a0c-9e05-684904ecd123/PhD_Thesis_GL_ArXiv.pdf" },
-  { key:"Lucci_2022_BMMB", type:"article", year:"2022",
-    authors:["G. Lucci","A. Agosti","P. Ciarletta","C. Giverso"],
-    title:"Coupling solid and fluid stresses with brain tumour growth and white matter tract deformations in a neuroimaging-informed model",
-    venue:"Biomechanics and Modeling in Mechanobiology", details:"21, 1483–1509",
-    doi:"10.1007/s10237-022-01602-4" },
-  { key:"Andrini_2022", type:"article", year:"2022",
-    authors:["D. Andrini","V. Balbi","G. Bevilacqua","G. Lucci","G. Pozzi","D. Riccobelli"],
-    title:"Mathematical modelling of axonal cortex contractility",
-    venue:"Brain Multiphysics", details:"3, 100060",
-    doi:"10.1016/j.brain.2022.100060", oa:true },
-  { key:"Ciambella_2022", type:"article", year:"2022",
-    authors:["J. Ciambella","G. Lucci","P. Nardinocchi","L. Preziosi"],
-    title:"Passive and active fiber reorientation in anisotropic materials",
-    venue:"International Journal of Engineering Science", details:"176, 103688",
-    doi:"10.1016/j.ijengsci.2022.103688" },
-  { key:"Lucci_2021_MBS", type:"article", year:"2021",
-    authors:["G. Lucci","C. Giverso","L. Preziosi"],
-    title:"Cell orientation under stretch: Stability of a linear viscoelastic model",
-    venue:"Mathematical Biosciences", details:"337, 108630",
-    doi:"10.1016/j.mbs.2021.108630", pdf:"https://iris.polito.it/handle/11583/2917834" },
-  { key:"Lucci_2021_BMMB", type:"article", year:"2021",
-    authors:["G. Lucci","L. Preziosi"],
-    title:"A nonlinear elastic description of cell preferential orientations over a stretched substrate",
-    venue:"Biomechanics and Modeling in Mechanobiology", details:"20, 631–649",
-    doi:"10.1007/s10237-020-01406-4" },
-];
-
-const ME = "G. Lucci";
-const KIND = { article:"Journal article", chapter:"Chapter / proceedings", thesis:"Thesis" };
-
-function bibtex(p) {
-  const full = { "G. Lucci":"Lucci, Giulio" };
-  const auth = p.authors.map(a => full[a] || a.replace(/^(.+?)\.\s(.+)$/, "$2, $1.")).join(" and ");
-  const kind = p.type === "article" ? "article" : p.type === "thesis" ? "phdthesis" : "incollection";
-  const f = [["author", auth], ["title", p.title]];
-  if (p.type === "article") f.push(["journal", p.venue]);
-  else if (p.type === "thesis") f.push(["school", p.details]);
-  else f.push(["booktitle", p.venue]);
-  if (p.type !== "thesis" && p.details) f.push(["note", p.details]);
-  f.push(["year", /^\d{4}$/.test(p.year) ? p.year : "forthcoming"]);
-  if (p.doi) f.push(["doi", p.doi]);
-  return `@${kind}{${p.key},\n` + f.map(([k, v]) => `  ${k.padEnd(9)}= {${v}}`).join(",\n") + "\n}";
-}
-
-function render(filter) {
-  const list = document.getElementById("publist");
-  list.innerHTML = "";
-  let lastYear = null;
-  PUBS.filter(p => filter === "all" || p.type === filter).forEach(p => {
-    if (p.year !== lastYear) { const h = document.createElement("div"); h.className = "yearhead"; h.textContent = p.year; list.appendChild(h); lastYear = p.year; }
-    const authors = p.authors.map(a => a === ME ? `<b>${a}</b>` : a).join(", ");
-    const link = p.doi ? `https://doi.org/${p.doi}` : (p.pdf || "#");
-    let btns = `<button data-t="abs">Abs</button><button data-t="bib">Bib</button>`;
-    if (p.oa) btns += `<a class="oa" href="https://doi.org/${p.doi}">PDF · open access</a>`;
-    else if (p.pdf) btns += `<a href="${p.pdf}">PDF</a>`;
-    if (p.arxiv) btns += `<a href="${p.arxiv}">arXiv</a>`;
-    if (p.doi) btns += `<a href="https://doi.org/${p.doi}">DOI</a>`;
-    if (p.code) btns += `<a href="${p.code}">Code</a>`;
-    const div = document.createElement("div");
-    div.className = "pub";
-    div.innerHTML = `
-      <div class="thumb">figure<br>from paper</div>
-      <div>
-        <span class="kind">${KIND[p.type]}</span>
-        <a class="title" href="${link}">${p.title}</a>
-        <div class="authors">${authors}</div>
-        <div class="venue"><i>${p.venue}</i>${p.details ? ", " + p.details : ""}</div>
-        <div class="btns">${btns}</div>
-        <div class="drawer abs">${p.abstract || "[Abstract to be added]"}</div>
-        <div class="drawer bib"><button class="copy">copy</button><pre></pre></div>
-      </div>`;
-    div.querySelector("pre").textContent = bibtex(p);
-    list.appendChild(div);
-  });
-}
-
-// filter tabs
-(function () {
-  const box = document.getElementById("filters");
-  const tabs = [["all","All"],["article","Journal articles"],["chapter","Chapters & proceedings"],["thesis","Thesis"]];
-  tabs.forEach(([k, label], i) => {
-    const n = k === "all" ? PUBS.length : PUBS.filter(p => p.type === k).length;
-    const b = document.createElement("button");
-    b.innerHTML = `${label}<span>${n}</span>`;
-    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    b.onclick = () => { box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); render(k); };
-    box.appendChild(b);
-  });
-  render("all");
-})();
-
-// Abs / Bib toggles and copy
-document.getElementById("publist").addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  const entry = b.closest(".pub");
-  if (b.classList.contains("copy")) {
-    const txt = entry.querySelector("pre").textContent;
-    try { navigator.clipboard.writeText(txt); b.textContent = "copied"; } catch (_) { b.textContent = "select & copy"; }
-    setTimeout(() => b.textContent = "copy", 1500);
-    return;
-  }
-  const target = entry.querySelector(".drawer." + b.dataset.t);
-  const open = !target.classList.contains("open");
-  entry.querySelectorAll(".drawer").forEach(d => d.classList.remove("open"));
-  entry.querySelectorAll(".btns button").forEach(x => x.setAttribute("aria-expanded","false"));
-  if (open) { target.classList.add("open"); b.setAttribute("aria-expanded","true"); }
-});
-
-// email: assembled in the browser so simple scrapers don't find it in the page source
-(function () {
-  const u = ["giulio", "lucci"].join("."), d = ["uniroma1", "it"].join(".");
-  const addr = u + "@" + d;
-  document.getElementById("em").innerHTML = `<a href="mailto:${addr}">${addr}</a>`;
-  document.querySelectorAll("a.mail").forEach(a => a.href = "mailto:" + addr);
-})();
-
-// placeholder banner: a cloister-like arcade, drawn in code
-(function () {
-  const s = document.getElementById("arcade"), NS = "http://www.w3.org/2000/svg";
-  const add = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); s.appendChild(e); };
-  const W = 1200, bay = 110;
-  add("rect", { x:0, y:28, width:W, height:4, fill:"rgba(255,255,255,.10)" });
-  add("rect", { x:0, y:104, width:W, height:6, fill:"rgba(255,255,255,.12)" });
-  for (let x = -40; x < W + bay; x += bay) {
-    // lower arcade: round arches on columns
-    const o = 74, cx = x + bay / 2, top = 140;
-    add("path", { d:`M${cx - o/2},210 V${top} A${o/2},${o/2} 0 0 1 ${cx + o/2},${top} V210 Z`, fill:"rgba(0,0,0,.22)" });
-    add("path", { d:`M${cx - o/2 - 5},210 V${top} A${o/2 + 5},${o/2 + 5} 0 0 1 ${cx + o/2 + 5},${top} V210`, fill:"none", stroke:"rgba(255,255,255,.14)", "stroke-width":2 });
-    // upper loggia: smaller openings
-    add("path", { d:`M${cx - 18},100 V58 A18,18 0 0 1 ${cx + 18},58 V100 Z`, fill:"rgba(0,0,0,.16)" });
-    add("rect", { x:cx - 24, y:98, width:48, height:4, fill:"rgba(255,255,255,.10)" });
-  }
-})();
-</script>
+<footer>© 2026 Giulio Lucci · Accepted manuscripts are posted in accordance with the publishers’ self-archiving policies; please cite the published versions.<span class="credit">Banner photo: <a href="https://www.flickr.com/photos/sapienzaroma/35322812774">Sapienza Università di Roma</a> (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>, cropped).</span></footer>
+<script src="site.js"></script>
 </body>
 </html>
