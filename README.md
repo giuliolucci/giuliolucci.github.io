@@ -36,15 +36,27 @@ Copy an existing block, paste it in the right position (newest first), and chang
 - `pdf`: link to a PDF (leave `""` if none); `oa:true` marks open-access papers
 - `abstract`: paste the abstract between the quotes
 - `supp`: link to supplementary material (adds a *Supplementary* button)
+- `ssrn`: link to a preprint on SSRN (adds an *SSRN* button)
 
 Keep the comma at the end of each block.
 
 ## Add a news item (`index.html`)
-Find `<dl class="news">` and copy a line like:
+Find `<ul class="newslist" id="newslist">` and add a new line at the top (newest first).
+Only the first 5 items are shown; the rest go under "Show older news" automatically.
+
+An item that opens when clicked:
 
 ```html
-<dt>Nov 2026</dt><dd>Text of the news item.</dd>
+<li><time>Nov 2026</time><details><summary>Short headline</summary><div class="news-more">A few more details, with <a href="https://...">links</a> if needed.</div></details></li>
 ```
+
+A headline-only item:
+
+```html
+<li><time>Nov 2026</time><div class="news-head">Short headline</div></li>
+```
+
+To hide an item without deleting it, wrap it in `<!-- ... -->`.
 
 ## Upload PDFs, CV and images
 **Add file → Upload files**, drag the file (or a whole folder) in, then **Commit changes**.

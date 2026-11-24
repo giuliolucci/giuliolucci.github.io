@@ -60,11 +60,14 @@ const PUBS = [
   { key:"Gimenez:submitted", type:"submitted", year:"Under Review",
     authors:["C. Gimenez","G. Lucci","P. Nardinocchi","J. Ciambella","R. De Vita"],
     title:"The vagina widens while shortening under load through collagen reorganization",
-    venue:"Submitted manuscript", details:"" },
+    venue:"Submitted manuscript", details:"",
+    ssrn:"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7266581" },
   { key:"Ciambella:submitted", type:"submitted", year:"Under Review",
     authors:["J. Ciambella","R. De Vita","G. Lucci","P. Nardinocchi"],
     title:"Stretch reversal and stiffness-blind fibre architectures in anisotropic membranes and tubes",
-    venue:"Submitted manuscript", details:"" },
+    venue:"Submitted manuscript", details:"",
+    pdf:"pdf/Ciambella_2026_Stretch_Reversal_Preprint.pdf", supp:"pdf/Ciambella_2026_Stretch_Reversal_Supplementary.pdf",
+    abstract:"Under proportional biaxial loading, the less loaded stretch of a soft membrane may first increase and then decrease even as both loads rise monotonically. This stretch reversal is a stable state reached along the loading path, and in isotropic membranes its initial direction is determined solely by the load ratio. Here we show that fibre reinforcement fundamentally alters this behaviour. For membranes reinforced by a dispersed fibre population, the initial transverse response is governed by a closed-form ratio <i>r</i><sub>0</sub> between the coupling stiffness and the stiffness in the more loaded direction. A sufficiently strong fibre contribution can reverse the sign of the response. Remarkably, <i>r</i><sub>0</sub> depends on the fibre architecture only through the difference between in-plane and through-thickness fibre content, and for two broad classes of architectures it is independent of fibre stiffness. The same ratio governs the inflation of pressurised tubes, which lengthen if and only if <i>r</i><sub>0</sub> &lt; 1/2. This criterion depends solely on fibre architecture and generalises the classical magic-angle condition from two discrete fibre families to dispersed fibre distributions, where the transition is controlled by the axial fibre content. As an application to arteries, we show that under fixed-length inflation stretch reversal manifests as a stationary point of the axial force-pressure response. Fits to experiments on murine central arteries predict such a point near the in vivo axial stretch, consistent with the experimentally observed minimum in axial force." },
   { key:"Lucci:INdAM", type:"chapter", year:"Forthcoming",
     authors:["G. Lucci","P. Nardinocchi","S. Turzi"],
     title:"Bridging material and spatial formulations of flow rules for growth and remodeling",
@@ -231,12 +234,13 @@ function render(filter) {
   shown.forEach(p => {
     if (p.year !== lastYear) { const h = document.createElement("div"); h.className = "yearhead"; h.textContent = p.year; list.appendChild(h); lastYear = p.year; }
     const authors = p.authors.map(a => a === ME ? `<b>${a}</b>` : a).join(", ");
-    const link = p.doi ? `https://doi.org/${p.doi}` : (p.pdf || "#");
+    const link = p.doi ? `https://doi.org/${p.doi}` : (p.pdf || p.ssrn || "#");
     const nt = `target="_blank" rel="noopener"`;
-    let btns = p.type === "submitted" ? "" : `<button data-t="abs">Abstract</button><button data-t="bib">Citation</button>`;
+    let btns = p.type === "submitted" ? (p.abstract ? `<button data-t="abs">Abstract</button>` : "") : `<button data-t="abs">Abstract</button><button data-t="bib">Citation</button>`;
     if (p.doi) btns += `<a href="https://doi.org/${p.doi}" ${nt}>DOI</a>`;
     if (p.oa) btns += `<a class="oa" href="${p.pdf || "https://doi.org/" + p.doi}" ${nt} title="Open access">PDF</a>`;
-    else if (p.pdf) btns += `<a href="${p.pdf}" ${nt} title="${p.type === "thesis" ? "Full text" : "Accepted manuscript (author version)"}">PDF</a>`;
+    else if (p.pdf) btns += `<a href="${p.pdf}" ${nt} title="${p.type === "thesis" ? "Full text" : p.type === "submitted" ? "Preprint" : "Accepted manuscript (author version)"}">PDF</a>`;
+    if (p.ssrn) btns += `<a href="${p.ssrn}" ${nt} title="Preprint on SSRN">SSRN</a>`;
     if (p.arxiv) btns += `<a href="${p.arxiv}" ${nt}>arXiv</a>`;
     if (p.supp) btns += `<a href="${p.supp}" ${nt}>Supplementary</a>`;
     if (p.code) btns += `<a href="${p.code}" ${nt}>Code</a>`;

@@ -18,3 +18,20 @@
   mark(document);
   new MutationObserver(() => mark(document)).observe(document.body, { childList: true, subtree: true });
 })();
+
+// News: show only the most recent items; the rest open with a button
+(function () {
+  const NEWS_SHOWN = 5;
+  const list = document.getElementById('newslist');
+  if (!list) return;
+  const items = list.querySelectorAll(':scope > li');
+  if (items.length <= NEWS_SHOWN) return;
+  items.forEach((li, i) => { if (i >= NEWS_SHOWN) li.classList.add('older'); });
+  const btn = document.createElement('button');
+  btn.className = 'news-toggle';
+  const n = items.length - NEWS_SHOWN;
+  const label = () => list.classList.contains('expanded') ? 'Show fewer' : `Show older news (${n})`;
+  btn.textContent = label();
+  btn.onclick = () => { list.classList.toggle('expanded'); btn.textContent = label(); };
+  list.after(btn);
+})();

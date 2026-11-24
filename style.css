@@ -54,10 +54,16 @@
   .interests span { font-size:13px; padding:4px 11px; border-radius:6px; background:var(--accent-soft); color:var(--accent); }
 
   /* news */
-  .news { display:grid; grid-template-columns:100px 1fr; margin:0; }
-  .news dt, .news dd { padding:9px 0; border-bottom:1px solid var(--rule); margin:0; }
-  .news dt { font-family:var(--mono); font-size:12.5px; color:var(--accent); padding-top:11px; }
-  .news dd { font-size:15px; }
+  .newslist { list-style:none; margin:0; padding:0; }
+  .newslist li { display:grid; grid-template-columns:100px 1fr; border-bottom:1px solid var(--rule); padding:10px 0; }
+  .newslist time { font-family:var(--mono); font-size:12.5px; color:var(--accent); padding-top:2px; }
+  .newslist .news-head, .newslist summary { font-size:15px; line-height:1.5; }
+  .newslist summary { cursor:pointer; list-style:none; position:relative; padding-right:26px; }
+  .newslist summary::-webkit-details-marker { display:none; }
+  .newslist summary::after { content:""; position:absolute; right:4px; top:7px; width:7px; height:7px; border-right:1.6px solid var(--accent); border-bottom:1.6px solid var(--accent); transform:rotate(45deg); transition:transform .2s; }
+  .newslist details[open] summary::after { transform:rotate(-135deg); top:10px; }
+  .newslist summary:hover { color:var(--accent); }
+  .newslist .news-more { margin:8px 0 4px; padding-left:12px; border-left:2px solid #d9b3b9; color:var(--text); font-size:14.5px; line-height:1.6; }
 
   /* publications */
   .searchbar { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:9px 14px; margin-bottom:12px; color:var(--muted); }
@@ -130,6 +136,12 @@
 
   footer .credit { display:block; margin-top:4px; }
   footer a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+  .maplink { display:inline-flex; align-items:center; gap:5px; margin-top:6px; font-size:14px; font-weight:500; }
+  .maplink .pin { width:15px; height:15px; }
+  .news-toggle { margin-top:12px; font-family:var(--sans); font-size:13.5px; font-weight:500; color:var(--accent); background:transparent; border:1px solid var(--accent); border-radius:999px; padding:5px 14px; cursor:pointer; }
+  .news-toggle:hover { background:var(--accent); color:#fff; }
+  .newslist li.older { display:none; }
+  .newslist.expanded li.older { display:grid; }
   footer { max-width:960px; margin:0 auto; padding:22px 28px 40px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--rule); }
 
   @media (max-width:760px) {
@@ -145,8 +157,7 @@
     .pub { grid-template-columns:1fr; gap:10px; }
     .pub.no-img > div { grid-column:1; }
     .thumb { width:100%; max-width:300px; }
-    .news, .cv-row, .contact, .cv-cols, .cv-cols .cv-row { grid-template-columns:1fr; gap:2px; }
-    .news dt { border-bottom:none; padding-bottom:0; }
+    .newslist li, .cv-row, .contact, .cv-cols, .cv-cols .cv-row { grid-template-columns:1fr; gap:2px; }
   }
 
   /* card layout for publications: active when <body class="cards"> in publications.html;
