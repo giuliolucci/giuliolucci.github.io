@@ -35,3 +35,12 @@
   btn.onclick = () => { list.classList.toggle('expanded'); btn.textContent = label(); };
   list.after(btn);
 })();
+
+// Visitor statistics: count PDF downloads as GoatCounter events.
+// Does nothing until the GoatCounter line in the HTML pages is switched on.
+document.addEventListener('click', function (e) {
+  const a = e.target.closest && e.target.closest('a[href$=".pdf"]');
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  const file = a.getAttribute('href').split('/').pop();
+  window.goatcounter.count({ path: 'pdf-' + file, title: 'PDF: ' + file, event: true });
+});
